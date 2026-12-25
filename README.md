@@ -26,14 +26,37 @@ graph LR
   S --> A[("Aurora MySQL")]
 ```
 
+## Private network that scales
+
+The servers have no direct internet access. Visitors reach them only through the load balancer.
+
+```mermaid
+graph LR
+  U["Visitors"] --> B["Application<br/>Load Balancer"]
+  B --> E["EC2 servers<br/>private subnets"]
+  E --> A[("Aurora MySQL")]
+  E --> N["NAT Gateway<br/>updates only"]
+  W["CloudWatch<br/>CPU use"] -.->|"adds or removes servers"| E
+```
+
 ## Services I used
 
 | Area | Service |
 |---|---|
-| Servers | EC2 (Ubuntu), Nginx |
+| Servers | EC2 (Ubuntu), Nginx, Auto Scaling, Application Load Balancer |
 | Serverless | Lambda, API Gateway |
 | Databases | Aurora (MySQL), DynamoDB |
-| Network and security | Cloudflare DNS, SSL/TLS |
+| Infrastructure as code | CloudFormation, AWS CLI |
+| Network | VPC, private subnets, NAT Gateway, Cloudflare DNS |
+| Security | IAM, WAF, KMS, Secrets Manager, Parameter Store, SSL/TLS |
 | Monitoring | CloudWatch |
 
-The full list of milestones is in [progress-report.md](progress-report.md).
+## Reports
+
+| Report | What it covers |
+|---|---|
+| [Progress report](progress-report.md) | Web hosting, databases, the serverless form and monitoring |
+| [Automation and security](automation-and-security-report.md) | CloudFormation, web firewall, rate limits and secret rotation |
+| [Network and scaling](network-and-scaling-report.md) | Private network, load balancer and automatic scaling |
+
+My weekly training plan for July and August 2026 also covered containers (EKS, ECS Fargate, ECR), CodePipeline, SQS, Step Functions, CloudFront and CloudTrail.
