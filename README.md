@@ -44,12 +44,14 @@ graph LR
 | Area | Service |
 |---|---|
 | Servers | EC2 (Ubuntu), Nginx, Auto Scaling, Application Load Balancer |
-| Serverless | Lambda, API Gateway |
-| Databases | Aurora (MySQL), DynamoDB |
-| Infrastructure as code | CloudFormation, AWS CLI |
-| Network | VPC, private subnets, NAT Gateway, Cloudflare DNS |
+| Containers | EKS, ECS Fargate, ECR |
+| Serverless | Lambda, API Gateway, SQS, Step Functions |
+| Databases | Aurora (MySQL), DynamoDB, DAX |
+| Storage | S3, EFS |
+| Automation | CloudFormation, Infrastructure Composer, CodePipeline, AWS CLI |
+| Network | VPC, private subnets, NAT Gateway, CloudFront, Cloudflare DNS |
 | Security | IAM, WAF, KMS, Secrets Manager, Parameter Store, SSL/TLS |
-| Monitoring | CloudWatch |
+| Monitoring | CloudWatch, CloudTrail |
 
 ## Reports
 
@@ -57,6 +59,18 @@ graph LR
 |---|---|
 | [Progress report](progress-report.md) | Web hosting, databases, the serverless form and monitoring |
 | [Automation and security](automation-and-security-report.md) | CloudFormation, web firewall, rate limits and secret rotation |
+| [Visual templates and events](visual-templates-and-events-report.md) | Infrastructure Composer, CloudFormation stacks and the tested data flow |
 | [Network and scaling](network-and-scaling-report.md) | Private network, load balancer and automatic scaling |
 
-My weekly training plan for July and August 2026 also covered containers (EKS, ECS Fargate, ECR), CodePipeline, SQS, Step Functions, CloudFront and CloudTrail.
+## Weekly training reports
+
+I came back to the same areas several times and went deeper each round. The round number is in the later reports.
+
+| Week | Focus | Hours |
+|---|---|---|
+| [28 June to 2 July](weekly-reports/2026-06-28-serverless-and-cloudformation.md) | Serverless, CloudFormation, IAM and WAF | 20 |
+| [5 to 9 July](weekly-reports/2026-07-05-kubernetes-and-containers.md) | EKS, containers, ECR and pod security | 13 |
+| [12 to 16 July](weekly-reports/2026-07-12-scaling-and-logging.md) | Auto scaling, logging and ingress security | 12 |
+| [19 to 23 July](weekly-reports/2026-07-19-fargate-networking-and-storage.md) | ECS Fargate, VPC peering, CloudFront, EFS and CloudTrail | 12 |
+| [9 to 13 August](weekly-reports/2026-08-09-pipelines-and-messaging.md) | CodePipeline, S3 replication, SQS and cross-account roles | 12 |
+| [23 to 27 August](weekly-reports/2026-08-23-blue-green-and-workflows.md) | Blue/green deployments, DAX and Step Functions | 12 |
